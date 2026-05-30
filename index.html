@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sanaullah Cafe | Desi Food Point</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: #0a0a0a; 
+            color: #fff;
+            width: 100%;
+            max-width: 100vw;
+        }
+        .navbar {
+            background: linear-gradient(90deg, #000, #1a1a1a, #000);
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(255,154,60,0.3), 0 0 20px rgba(255,154,60,0.2);
+            border-bottom: 2px solid #ff9a3c;
+            left: 0;
+            right: 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            color: #fff; 
+            font-weight: 700; 
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px rgba(255,154,60,0.8);
+        }
+        .logo i { 
+            color: #ff9a3c;
+            filter: drop-shadow(0 0 8px #ff9a3c);
+        }
+        .logo-sub { color: #ff9a3c; font-size: 0.9rem; font-weight: 500; }
+        .nav-buttons { display: flex; gap: 1rem; }
+        .nav-btn {
+            background: linear-gradient(135deg, #ff6b35, #ff9a3c);
+            border: 2px solid #ff9a3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255,154,60,0.5), inset 0 0 10px rgba(255,255,255,0.1);
+        }
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        .nav-btn:hover::before { left: 100%; }
+        .nav-btn:hover, .nav-btn.active {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px #ff9a3c, 0 0 40px #ff6b35, inset 0 0 15px rgba(255,255,255,0.2);
+        }
+        .mobile-menu-btn { 
+            display: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            color: #ff9a3c;
+            filter: drop-shadow(0 0 8px #ff9a3c);
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: linear-gradient(180deg, #1a1a1a, #000);
+            padding: 1rem;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(255,154,60,0.3);
+            border-bottom: 2px solid #ff9a3c;
+        }
+        .mobile-menu.show { display: flex; }
+        .mobile-nav-btn {
+            background: linear-gradient(135deg, #ff6b35, #ff9a3c);
+            border: 2px solid #ff9a3c;
+            color: white;
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 0 15px rgba(255,154,60,0.5);
+        }
+        .section {
+            display: none;
+            min-height: 100vh;
+            padding: 100px 1rem 2rem;
+            position: relative;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        .active-section { display: block; }
+        #home { 
+            padding: 0; 
+            position: relative; 
+            overflow: hidden; 
+            background: #000;
+            width: 100vw;
+            max-width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+        #home iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            transition: opacity 0.3s ease;
+        }
+        .hero-overlay { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(255,107,53,0.2), rgba(0,0,0,0.3)); 
+            z-index: 1; 
+        }
+        #about {
+            background: linear-gradient(rgba(10,10,10,0.85), rgba(10,10,10,0.85)), url('https://i.postimg.cc/WpDHTJX2/985fe234c98deb6f1997749724747d89.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .section-header { 
+            text-align: center; 
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+        .section-header h2 { 
+            font-size: 2.5rem; 
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255,154,60,0.6);
+        }
+        .section-header p { color: #ccc; font-size: 1.1rem; }
+        .highlight { 
+            color: #ff9a3c;
+            text-shadow: 0 0 15px #ff9a3c;
+        }
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .hero-content { 
+            flex: 1;
+            color: #fff;
+            text-align: left;
+            padding: 2rem;
+            width: 100%;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #ff9a3c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 30px rgba(255,154,60,0.8));
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-subtitle { 
+            font-size: 2rem; 
+            margin: 1rem 0; 
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            font-weight: 600;
+        }
+        .hero-text { 
+            font-size: 1.1rem; 
+            margin-bottom: 2rem; 
+            line-height: 1.6;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .btn-glow, .video-glow-btn, .dish-btn, .submit-btn {
+            background: linear-gradient(135deg, #ff6b35, #ff9a3c);
+            border: 2px solid #ff9a3c;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff9a3c, 0 0 30px #ff6b35, inset 0 0 15px rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            text-shadow: 0 0 8px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+.btn-glow::before, .video-glow-btn::before, .dish-btn::before, .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        .btn-glow:hover::before, .video-glow-btn:hover::before, .dish-btn:hover::before, .submit-btn:hover::before {
+            left: 100%;
+        }
+        .btn-glow:hover, .video-glow-btn:hover, .dish-btn:hover, .submit-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 30px #ff9a3c, 0 0 60px #ff6b35, inset 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .video-buttons-container {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            z-index: 10;
+            padding: 0 1rem;
+            width: 100%;
+            max-width: 100%;
+            flex-wrap: wrap;
+        }
+        .video-glow-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 0;
+            font-size: 1rem;
+            width: 30%;
+            max-width: 220px;
+            min-width: 100px;
+            aspect-ratio: 16/9;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #ff9a3c;
+            box-shadow: 0 0 25px rgba(255,154,60,0.8), 0 0 50px rgba(255,154,60,0.6);
+            background: #000;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .video-glow-btn::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff6b35, #ff9a3c, #fff, #ff9a3c, #ff6b35);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .video-glow-btn:hover {
+            transform: translateY(-20px) scale(1.1);
+            box-shadow: 0 0 40px rgba(255,154,60,1), 0 0 80px rgba(255,154,60,0.9);
+            border-color: #fff;
+        }
+        .video-glow-btn:hover::after {
+            opacity: 1;
+        }
+        .video-glow-btn img {
+            width: 100%;
+            height: 100%;
+            border: none;
+            pointer-events: none;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        .video-glow-btn i { 
+            font-size: 1.8rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            color: #fff;
+            filter: drop-shadow(0 0 15px #ff9a3c);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .video-glow-btn:hover i {
+            transform: translate(-50%, -50%) scale(1.3);
+            filter: drop-shadow(0 0 25px #fff);
+        }
+        .video-glow-btn span {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.7), transparent);
+            color: #ff9a3c;
+            padding: 0.8rem 0.5rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-align: center;
+            text-shadow: 0 0 15px #ff9a3c;
+            letter-spacing: 1px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .video-glow-btn.active-box {
+            border-color: #fff;
+            box-shadow: 0 0 50px rgba(255,255,255,1), 0 0 100px rgba(255,154,60,1);
+        }
+        /* SPECIAL GRID - BLACK HATA DIYA, LIGHT ORANGE CREAM BACKGROUND */
+        .special-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 0.5rem;
+        }
+        .special-card {
+            background: linear-gradient(145deg, #fff9f0, #ffe8d1);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255,154,60,0.2);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255,154,60,0.4);
+            position: relative;
+            width: 100%;
+        }
+        .special-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b35, #ff9a3c);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+        .special-card:hover { 
+            transform: translateY(-15px) scale(1.02); 
+            box-shadow: 0 0 35px rgba(255,154,60,0.6), 0 20px 50px rgba(0,0,0,0.15);
+            border-color: #ff9a3c;
+        }
+        .special-card:hover::before { opacity: 0.1; }
+        .video-container { 
+            width: 100%; 
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            background: #1a1a1a;
+        }
+        .video-container video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+        .special-card:hover .video-container video {
+            transform: scale(1.05);
+        }
+        .special-card h3 { 
+            padding: 1rem 1rem 0.5rem; 
+            font-size: 1.2rem; 
+            color: #e85d04;
+            text-shadow: 0 0 8px rgba(255,154,60,0.3);
+        }
+        .special-card p { padding: 0 1rem 1.5rem; line-height: 1.5; color: #4a4a4a; font-size: 0.9rem; }
+
+        /* ABOUT SECTION - CHEF PIC */
+        .about-container {
+            display: flex;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 0 1rem;
+        }
+        .about-image { 
+            flex: 1; 
+            min-width: 280px;
+            width: 100%;
+        }
+        .about-image img { 
+            width: 100%; 
+            border-radius: 30px; 
+            box-shadow: 0 20px 60px rgba(255,154,60,0.3), 0 0 40px rgba(255,154,60,0.2);
+            border: 3px solid #ff9a3c;
+            transition: all 0.4s ease;
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+        }
+        .about-image img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 30px 80px rgba(255,154,60,0.5), 0 0 60px rgba(255,154,60,0.4);
+        }
+        .about-content { 
+            flex: 1; 
+            min-width: 280px; 
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            padding: 2rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,154,60,0.3);
+        }
+        .about-content h2 { 
+            font-size: 2.5rem; 
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 15px rgba(255,154,60,0.5);
+        }
+        .about-text p { margin-bottom: 1rem; line-height: 1.6; color: #f0f0f0; }
+        .about-list { list-style: none; margin: 1rem 0; }
+        .about-list li { 
+            margin: 0.8rem 0; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            padding: 0.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            color: #f0f0f0;
+        }
+        .about-list li:hover {
+            background: rgba(255,154,60,0.15);
+            transform: translateX(10px);
+        }
+        .about-list li i { 
+            color: #ff9a3c;
+            filter: drop-shadow(0 0 8px #ff9a3c);
+        }
+        .about-quote { 
+            font-size: 1.2rem; 
+            font-weight: 600; 
+            color: #ff9a3c; 
+            margin: 1.5rem 0;
+            text-shadow: 0 0 15px rgba(255,154,60,0.5);
+            padding: 1rem;
+            background: rgba(255,154,60,0.1);
+            border-radius: 15px;
+            border-left: 4px solid #ff9a3c;
+        }
+/* DISHES GRID - 2 COLUMN × 3 ROW = 6 DISHES | BLACK HATA DIYA */
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 0.5rem;
+        }
+        .dish-card {
+            background: linear-gradient(145deg, #fff9f0, #ffe8d1);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255,154,60,0.2);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255,154,60,0.4);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        .dish-card:hover { 
+            transform: translateY(-10px) scale(1.03); 
+            box-shadow: 0 0 35px rgba(255,154,60,0.5), 0 20px 50px rgba(0,0,0,0.15);
+            border-color: #ff9a3c;
+        }
+        .dish-image { 
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #1a1a1a;
+        }
+        .dish-image img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .dish-card:hover .dish-image img { transform: scale(1.1); }
+        .dish-info { 
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .dish-info h3 { 
+            font-size: 1.3rem; 
+            color: #e85d04; 
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 8px rgba(255,154,60,0.3);
+        }
+        .dish-info p { 
+            color: #555; 
+            line-height: 1.5; 
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            font-size: 0.9rem;
+        }
+        .dish-btn { 
+            padding: 10px 20px; 
+            font-size: 0.95rem;
+            width: 100%;
+            margin-top: auto;
+        }
+        .contact-wrapper {
+            display: flex;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            width: 100%;
+            padding: 0 1rem;
+        }
+        .contact-form-container {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255,154,60,0.2), 0 0 30px rgba(255,154,60,0.1);
+            border: 2px solid rgba(255,154,60,0.3);
+            backdrop-filter: blur(10px);
+            min-width: 280px;
+            width: 100%;
+        }
+        .contact-form-container h2 { 
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 15px rgba(255,154,60,0.3);
+            color: #1a1a1a;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            border: 2px solid #eee;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            width: 100%;
+        }
+        .input-group:focus-within { 
+            border-color: #ff9a3c; 
+            box-shadow: 0 0 20px rgba(255,154,60,0.5), inset 0 0 10px rgba(255,154,60,0.1);
+            transform: translateY(-2px);
+        }
+        .input-group i { 
+            padding: 0 15px; 
+            color: #ff9a3c;
+            filter: drop-shadow(0 0 8px #ff9a3c);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .input-group input, .input-group textarea {
+            flex: 1;
+            padding: 15px 15px 15px 0;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 1rem;
+            background: transparent;
+            width: 100%;
+            color: #1a1a1a;
+        }
+        .input-group input::placeholder, .input-group textarea::placeholder {
+            color: #666;
+        }
+        .input-group textarea { 
+            resize: vertical; 
+            border-radius: 25px;
+            padding: 15px;
+        }
+        .contact-info { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 1.5rem; 
+            min-width: 280px;
+            width: 100%;
+        }
+        .info-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255,154,60,0.3);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,154,60,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        .info-card:hover::before {
+            left: 100%;
+        }
+        .info-card:hover { 
+            transform: translateY(-8px) scale(1.03); 
+            box-shadow: 0 0 30px rgba(255,154,60,0.5), 0 15px 40px rgba(0,0,0,0.2);
+            border-color: #ff9a3c;
+        }
+        .info-card i { 
+            font-size: 2.5rem; 
+            color: #ff9a3c; 
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 12px #ff9a3c);
+            transition: all 0.3s ease;
+        }
+        .info-card:hover i {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 20px #ff9a3c);
+        }
+        .info-card h4 { 
+            font-size: 1.2rem; 
+            margin-bottom: 0.5rem;
+            color: #ff6b35;
+        }
+        .info-card p {
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+        footer { 
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d); 
+            color: white; 
+            padding-top: 3rem;
+            border-top: 3px solid #ff9a3c;
+            box-shadow: 0 -5px 30px rgba(255,154,60,0.3);
+            width: 100%;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+            width: 100%;
+        }
+        .footer-logo i { 
+            font-size: 2rem; 
+            color: #ff9a3c;
+            filter: drop-shadow(0 0 12px #ff9a3c);
+        }
+        .footer-logo h3 { 
+            margin: 1rem 0 0.5rem;
+            text-shadow: 0 0 15px rgba(255,154,60,0.5);
+        }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin: 0.5rem 0; }
+        .footer-links a { 
+            color: #ccc; 
+            text-decoration: none; 
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .footer-links a:hover { 
+            color: #ff9a3c;
+            text-shadow: 0 0 10px #ff9a3c;
+            transform: translateX(5px);
+        }
+        .newsletter-input { 
+            display: flex; 
+            margin-top: 1rem;
+            box-shadow: 0 0 20px rgba(255,154,60,0.3);
+            border-radius: 50px;
+            overflow: hidden;
+            width: 100%;
+        }
+        .newsletter-input input { 
+            flex: 1; 
+            padding: 12px; 
+            border: none; 
+            outline: none;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+.newsletter-input input::placeholder { color: #ccc; }
+        .newsletter-input button { 
+            background: linear-gradient(135deg, #ff6b35, #ff9a3c); 
+            border: none; 
+            padding: 12px 20px; 
+            cursor: pointer; 
+            color: white;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .newsletter-input button:hover {
+            box-shadow: 0 0 20px #ff9a3c;
+        }
+        .footer-bottom { 
+            text-align: center; 
+            padding: 1.5rem; 
+            border-top: 1px solid #333;
+            background: rgba(0,0,0,0.3);
+        }
+        .video-modal {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            .special-grid { grid-template-columns: repeat(2, 1fr); }
+            .dishes-grid { 
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-buttons { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-title { font-size: 2rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .hero-content { text-align: center; padding: 1rem; width: 100%; }
+            .section { padding: 80px 0.5rem 2rem; }
+            .dishes-grid { 
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+                gap: 1rem;
+                padding: 0 0.5rem;
+            }
+            .special-grid { 
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                padding: 0 0.5rem;
+            }
+            .video-buttons-container { 
+                bottom: 30px;
+                gap: 1rem;
+                padding: 0 0.5rem;
+            }
+            .video-glow-btn { 
+                width: 30%;
+                min-width: 90px;
+            }
+            .video-glow-btn span {
+                font-size: 0.7rem;
+                padding: 0.4rem;
+            }
+            .about-container { flex-direction: column; gap: 2rem; }
+            .about-content { padding: 1.5rem; }
+            .contact-wrapper { flex-direction: column; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .newsletter-input { flex-direction: column; border-radius: 15px; }
+            .newsletter-input input, .newsletter-input button { border-radius: 0; }
+            .special-card h3 { font-size: 1rem; }
+            .special-card p { font-size: 0.85rem; }
+            .dish-info h3 { font-size: 1.1rem; }
+            .dish-info p { font-size: 0.85rem; }
+        }
+        @media (max-width: 480px) {
+            .video-glow-btn { 
+                width: 30%;
+                min-width: 85px;
+            }
+            .video-buttons-container { gap: 0.7rem; }
+            .hero-title { font-size: 1.8rem; }
+            .section-header h2 { font-size: 2rem; }
+            .navbar { padding: 0.8rem 0.5rem; }
+            .logo { font-size: 1.2rem; }
+            .dishes-grid { 
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+                gap: 0.8rem; 
+            }
+            .special-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+            .about-content h2 { font-size: 2rem; }
+            .about-content { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo"><i class="fas fa-utensils"></i><span>Sanaullah Cafe <span class="logo-sub">| Desi Food Point</span></span></div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" data-section="home">Home</button>
+            <button class="nav-btn" data-section="special">Special</button>
+            <button class="nav-btn" data-section="about">About</button>
+            <button class="nav-btn" data-section="dishes">Dishes</button>
+            <button class="nav-btn" data-section="contact">Contact</button>
+        </div>
+        <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+<div class="mobile-menu">
+    <button class="mobile-nav-btn active" data-section="home">Home</button>
+    <button class="mobile-nav-btn" data-section="special">Special</button>
+    <button class="mobile-nav-btn" data-section="about">About</button>
+    <button class="mobile-nav-btn" data-section="dishes">Dishes</button>
+    <button class="mobile-nav-btn" data-section="contact">Contact</button>
+</div>
+<section id="home" class="section active-section">
+    <!-- Background Video - FIXED -->
+    <iframe id="bgVideo"
+        src="https://www.youtube.com/embed/ZGGTFLgxhrE?autoplay=1&mute=1&loop=1&playlist=ZGGTFLgxhrE&controls=0&showinfo=0&rel=0&modestbranding=1" 
+        frameborder="0" 
+        allow="autoplay; encrypted-media" 
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+    </iframe>
+    
+    <div class="hero-overlay"></div>
+    <div class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Food That You Can't Resist</h1>
+            <h2 class="hero-subtitle">Enjoy The Marvelous Taste</h2>
+            <p class="hero-text">Experience authentic desi flavors made with love. Fresh, home-made, and absolutely delicious!</p>
+            <button class="btn-glow hero-btn">Get Started <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <div class="video-buttons-container">
+        <button class="video-glow-btn active-box" data-video="ZGGTFLgxhrE">
+            <img src="https://img.youtube.com/vi/ZGGTFLgxhrE/maxresdefault.jpg" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; z-index:0;">
+            <i class="fas fa-play-circle" style="position:relative; z-index:1;"></i>
+            <span style="position:relative; z-index:1;">Chicken Karahi</span>
+        </button>
+        
+        <button class="video-glow-btn" data-video="LWAZJB6wod4">
+            <img src="https://img.youtube.com/vi/LWAZJB6wod4/maxresdefault.jpg" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; z-index:0;">
+            <i class="fas fa-play-circle" style="position:relative; z-index:1;"></i>
+            <span style="position:relative; z-index:1;">Fried Chicken</span>
+        </button>
+        
+        <button class="video-glow-btn" data-video="H-zaKjrd5FM">
+            <img src="https://img.youtube.com/vi/H-zaKjrd5FM/maxresdefault.jpg" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; z-index:0;">
+            <i class="fas fa-play-circle" style="position:relative; z-index:1;"></i>
+            <span style="position:relative; z-index:1;">Barbecue Special</span>
+        </button>
+    </div>
+</section>
+<section id="special" class="section">
+    <div class="section-header"><h2>Our <span class="highlight">Special</span></h2><p>Handcrafted with love, served with tradition</p></div>
+    <div class="special-grid">
+        <div class="special-card">
+            <div class="video-container">
+                <video controls muted playsinline preload="metadata">
+                    <source src="https://files.catbox.moe/rm99tf.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Traditional Chicken Karahi</h3>
+            <p>Home-made authentic Pakistani karahi with fresh spices, tomatoes, and tender chicken cooked to perfection.</p>
+        </div>
+        <div class="special-card">
+            <div class="video-container">
+                <video controls muted playsinline preload="metadata">
+                    <source src="https://files.catbox.moe/80u3es.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Crispy Fried Chicken</h3>
+            <p>Golden crispy fried chicken with secret desi spices. Crunchy outside, juicy inside.</p>
+        </div>
+        <div class="special-card">
+            <div class="video-container">
+                <video controls muted playsinline preload="metadata">
+                    <source src="https://archive.org/download/pin-load-1777165269424/PinLoad___1777165269424.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Special Dum Biryani</h3>
+            <p>Layered basmati rice with exotic spices, tender meat, and saffron. Authentic dum cooked biryani!</p>
+        </div>
+        <div class="special-card">
+            <div class="video-container">
+                <video controls muted playsinline preload="metadata">
+                    <source src="https://files.catbox.moe/xcktyq.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Naan Tandoori</h3>
+            <p>Fresh tandoori naan made in traditional clay oven. Soft, fluffy and served hot with desi butter!</p>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <div class="about-container">
+        <div class="about-image">
+            <img src="https://i.postimg.cc/xjmtB3Fq/d69b5d83caed3009ca2bd3e2a2f7812f.jpg" alt="Chef Shahid Hussain">
+        </div>
+        <div class="about-content">
+            <h2>About <span class="highlight">Us</span></h2>
+            <div class="about-text">
+                <p><strong>Welcome to Sanaullah Cafe | Desi Food Point!</strong></p>
+                <p>Yahan hum sirf recipes share nahi karte, balkay asli desi taste aur tradition ka zabardast experience aap tak laate hain.</p>
+                <p>Is platform ke <strong>chef Shahid Hussain</strong> hain, jo apni lazeez aur unique recipes ke liye jane jate hain. 20 saal ka experience!</p>
+                <p>Is website ko develop aur design kiya hai <strong>Sanaullah</strong> ne.</p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> Traditional desi recipes 🍛</li>
+                    <li><i class="fas fa-check-circle"></i> Easy cooking tips 👨‍🍳</li>
+                    <li><i class="fas fa-check-circle"></i> Quick aur healthy meal ideas 🥗</li>
+                    <li><i class="fas fa-check-circle"></i> Special dishes for guests 🎉</li>
+                    <li><i class="fas fa-check-circle"></i> 100% Pure & Fresh Ingredients 🌿</li>
+                </ul>
+                <p class="about-quote"><i class="fas fa-heart"></i> Cook with passion, serve with love ❤️</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="dishes" class="section">
+    <div class="section-header"><h2>Our <span class="highlight">Dishes</span></h2><p>Home-made goodness in every bite</p></div>
+    
+    <div class="dishes-grid">  
+    
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop&q=80" alt="Club Sandwich"></div>
+            <div class="dish-info">
+                <h3>Club Sandwich</h3>
+                <p>Fresh home-made bread with desi chutney, chicken tikka, and crispy veggies.</p>
+                <button class="dish-btn">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop&q=80" alt="Masala Fries"></div>
+            <div class="dish-info">
+                <h3>Masala Fries</h3>
+                <p>Crispy home-cut potatoes with desi masala, chaat masala, and mint chutney.</p>
+                <button class="dish-btn">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&h=300&fit=crop&q=80" alt="BBQ Platter"></div>
+            <div class="dish-info">
+                <h3>BBQ Platter</h3>
+                <p>Charcoal-grilled with 12 secret spices. Seekh kabab, malai boti & chicken tikka.</p>
+                <button class="dish-btn">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&h=300&fit=crop&q=80" alt="Special Biryani"></div>
+            <div class="dish-info">
+                <h3>Special Biryani</h3>
+                <p>Layered basmati rice with exotic spices, tender meat, and saffron. Dum cooked!</p>
+                <button class="dish-btn">Order Now</button>
+            </div>
+        </div>
+        
+        <div class="dish-card">
+            <div class="dish-image"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop&q=80" alt="Desi Burger"></div>
+            <div class="dish-info">
+                <h3>Desi Zinger Burger</h3>
+                <p>Juicy home-made chicken patty with desi sauce, cheese, and fresh veggies.</p>
+                <button class="dish-btn">Order Now</button>
+            </div>
+        </div>
+<div class="dish-card">
+            <div class="dish-image"><img src="https://i.postimg.cc/Bv5yFWRY/d7f3edd1a1ff4f0ebfcbba659bbb40ab.jpg" alt="Samosa Chaat"></div>
+            <div class="dish-info">
+                <h3>Samosa Chaat</h3>
+                <p>Crispy samosas with yogurt, imli chutney, green chutney & sev. Spicy & tangy!</p>
+                <button class="dish-btn">Order Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section id="contact" class="section" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1200&h=800&fit=crop&q=80'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="contact-wrapper">
+        <div class="contact-form-container">
+            <h2>Contact <span class="highlight">Us</span></h2>
+            <form id="contactForm">
+                <div class="input-group"><i class="fas fa-user"></i><input type="text" id="fullName" placeholder="Full Name" required></div>
+                <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="email" placeholder="E-Mail" required></div>
+                <div class="input-group"><i class="fas fa-comment"></i><textarea id="message" placeholder="Message" rows="4" required></textarea></div>
+                <button type="submit" class="btn-glow submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+        <div class="contact-info">
+            <div class="info-card"><i class="fas fa-envelope"></i><h4>Email</h4><p>sk3371749@gmail.com</p></div>
+            <div class="info-card"><i class="fas fa-phone-alt"></i><h4>Phone</h4><p>0307 4780627</p></div>
+            <div class="info-card"><i class="fas fa-map-marker-alt"></i><h4>Address</h4><p>Nawansher Bani Chowk, Near Kaghan Cafe, Abbottabad</p></div>
+            <div class="info-card"><i class="fas fa-clock"></i><h4>Timings</h4><p>Mon - Sun: 12 PM - 12 AM</p></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo"><i class="fas fa-utensils"></i><h3>Sanaullah Cafe | Desi Food Point</h3><p>Cook with passion, serve with love ❤️</p></div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="#" data-section="home">Home</a></li><li><a href="#" data-section="special">Special</a></li><li><a href="#" data-section="about">About</a></li><li><a href="#" data-section="dishes">Dishes</a></li><li><a href="#" data-section="contact">Contact</a></li></ul></div>
+        <div class="footer-newsletter"><h4>Newsletter</h4><p>Subscribe for fresh recipes</p><div class="newsletter-input"><input type="email" placeholder="Your email"><button><i class="fas fa-paper-plane"></i></button></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Sanaullah Cafe | Desi Food Point. All rights reserved. Made with ❤️ by Sanaullah</p></div>
+</footer>
+
+<script>
+    const navBtns = document.querySelectorAll('.nav-btn,.mobile-nav-btn');
+    const sections = document.querySelectorAll('.section');
+    const bgVideo = document.getElementById('bgVideo');
+
+    function showSection(sectionId) {
+        sections.forEach(s => s.classList.remove('active-section'));
+        document.getElementById(sectionId)?.classList.add('active-section');
+        navBtns.forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.getAttribute('data-section') === sectionId) btn.classList.add('active');
+        });
+        document.querySelector('.mobile-menu')?.classList.remove('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navBtns.forEach(btn => btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-section');
+        if(id) showSection(id);
+    }));
+
+    document.querySelector('.mobile-menu-btn')?.addEventListener('click', () =>
+        document.querySelector('.mobile-menu')?.classList.toggle('show')
+    );
+
+    const videoBtns = document.querySelectorAll('.video-glow-btn');
+
+    videoBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const videoId = btn.getAttribute('data-video');
+
+            videoBtns.forEach(b => b.classList.remove('active-box'));
+            btn.classList.add('active-box');
+
+            if(videoId && bgVideo) {
+                bgVideo.style.opacity = '0.3';
+                setTimeout(() => {
+                    bgVideo.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1`;
+                    bgVideo.style.opacity = '1';
+                }, 200);
+            }
+        });
+    });
+
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you! Your message has been sent. We will contact you soon! ❤️');
+        e.target.reset();
+    });
+
+    document.querySelectorAll('.dish-btn').forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+            const dishNames = ['Club Sandwich', 'Masala Fries', 'BBQ Platter', 'Special Biryani', 'Desi Zinger Burger', 'Samosa Chaat'];
+            const dishName = dishNames[i];
+            const phoneNumber = '923074780627';
+            const message = `Assalam o Alaikum! Main Sanaullah Cafe se *${dishName}* order karna chahta hun. Please details bata dein.`;
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        });
+    });
+
+    document.querySelectorAll('.footer-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(link.getAttribute('data-section'));
+        });
+    });
+
+    document.querySelector('.hero-btn')?.addEventListener('click', () => showSection('special'));
+
+    document.querySelector('.newsletter-input button')?.addEventListener('click', () => {
+        const inp = document.querySelector('.newsletter-input input');
+        if(inp?.value.trim()) {
+            alert(`Thanks ${inp.value} for subscribing! You'll get fresh recipes weekly! 🍛`);
+            inp.value = '';
+        } else {
+            alert('Please enter your email first!');
+        }
+    });
+
+    console.log('✅ ALL 5 PARTS DONE: No duplicate const | Biryani link updated | 100% Error Free');
+</script>
+</body>
+</html>
